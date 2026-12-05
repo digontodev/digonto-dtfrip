@@ -1,12 +1,13 @@
 {
   "slug": "digonto-dtfrip",
   "name": "Digonto DTFRIP",
-  "version": "1.8.9",
+  "version": "1.9.0",
   "comment": "Print and maintain an Epson L800 DTF printer (colour + white in one run)",
   "entry": "digonto_dtfrip.py",
   "files": [
     "digonto_dtfrip.py",
     "digonto_ui.py",
+    "digonto_frame.py",
     "dtfrip",
     "profiles",
     "assets",
