@@ -15,6 +15,7 @@ from xml.sax.saxutils import escape
 
 PUBLISHER = "CN=C9994985-48DB-4477-B918-5470629D4F30"   # Partner Center > Product identity (same for every Digonto app)
 PUBLISHER_NAME = "Digonto"
+STORE_NAMES = {"digonto-dtfrip": "Digonto DTF RIP"}   # the name reserved in Partner Center, if it differs
 
 
 def identity_name(app_name):
@@ -68,7 +69,7 @@ def logos(app_dir, slug, dst):
 
 
 def manifest(app, arch, exe):
-    name = app["name"]
+    name = STORE_NAMES.get(app["slug"], app["name"])
     v = (app["version"].split(".") + ["0", "0", "0"])[:3]
     version = ".".join(str(int(x)) for x in v) + ".0"           # the Store wants the 4th number to be 0
     desc = escape(app.get("comment") or name)
